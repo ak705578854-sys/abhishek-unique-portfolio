@@ -1,0 +1,27 @@
+{
+	"folders": [
+		{
+			"path": "../../../AppData/Local/Programs/Microsoft VS Code/policies"
+		},
+		{
+			"path": "../c language"
+		},
+		{
+			"path": "../c programming"
+		},
+		{
+			"path": "../c software"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../index.html"
+		}
+	],
+	"settings": {},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": []
+	}
+}

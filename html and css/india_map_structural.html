@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Map - Structural Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        h1 {
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 900px;
+            height: 900px;
+            background: linear-gradient(180deg, #1e3a5f 0%, #0d2137 100%);
+            border-radius: 20px;
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        /* India Map SVG */
+        .india-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .state-path {
+            fill: #4a4a6a;
+            stroke: #FFD700;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .state-path:hover {
+            fill: #FF6B35;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.8));
+        }
+
+        /* State labels */
+        .state-label {
+            position: absolute;
+            color: white;
+            font-size: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* Legend */
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+        }
+
+        .legend h3 {
+            color: #FFD700;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 10px;
+            color: white;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 15px;
+            margin-right: 8px;
+            border-radius: 3px;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            color: white;
+            min-width: 280px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .info-panel.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-panel h2 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 20px;
+            border-bottom: 1px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .info-panel p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .info-panel .capital {
+            color: #87CEEB;
+        }
+
+        .info-panel .region {
+            color: #98FB98;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FF4500;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .close-btn:hover {
+            background: #FF6347;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 15px 25px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 30px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            color: white;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* State colors */
+        .jammu-kashmir { fill: #8B4513; }
+        .himachal-pradesh { fill: #4169E1; }
+        .punjab { fill: #228B22; }
+        .uttarakhand { fill: #9932CC; }
+        .haryana { fill: #FFD700; }
+        .delhi { fill: #DC143C; }
+        .rajasthan { fill: #FF8C00; }
+        .uttar-pradesh { fill: #FF4500; }
+        .madhya-pradesh { fill: #9400D3; }
+        .gujarat { fill: #00CED1; }
+        .maharashtra { fill: #FF1493; }
+        .goa { fill: #00FF7F; }
+        .karnataka { fill: #FF0000; }
+        .kerala { fill: #006400; }
+        .tamil-nadu { fill: #8B0000; }
+        .telangana { fill: #FFA500; }
+        .andhra-pradesh { fill: #4169E1; }
+        .odisha { fill: #FF6600; }
+        .west-bengal { fill: #9932CC; }
+        .jharkhand { fill: #8B4513; }
+        .bihar { fill: #FF6347; }
+        .sikkim { fill: #FFD700; }
+        .assam { fill: #00FF00; }
+        .meghalaya { fill: #DC143C; }
+        .nagaland { fill: #4169E1; }
+        .manipur { fill: #FF1493; }
+        .mizoram { fill: #00CED1; }
+        .tripura { fill: #9400D3; }
+        .arunachal-pradesh { fill: #FF8C00; }
+        .ladakh { fill: #696969; }
+    </style>
+</head>
+<body>
+    <h1>🇮🇳 India Structural Map - All States 🇮🇳</h1>
+    
+    <div class="map-container">
+        <svg class="india-svg" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ladakh -->
+            <path class="state-path ladakh" d="M280,30 L350,30 L380,60 L390,100 L370,140 L340,150 L300,140 L260,120 L250,80 L260,50 Z" onclick="showStateInfo('ladakh')"/>
+            
+            <!-- Jammu & Kashmir -->
+            <path class="state-path jammu-kashmir" d="M180,80 L250,80 L260,120 L300,140 L320,180 L310,220 L280,250 L240,260 L200,240 L160,200 L150,150 L160,100 Z" onclick="showStateInfo('jammu-kashmir')"/>
+            
+            <!-- Himachal Pradesh -->
+            <path class="state-path himachal-pradesh" d="M220,200 L280,190 L300,220 L310,260 L290,290 L250,300 L210,280 L200,240 Z" onclick="showStateInfo('himachal-pradesh')"/>
+            
+            <!-- Punjab -->
+            <path class="state-path punjab" d="M140,220 L200,200 L220,240 L230,290 L220,340 L180,360 L130,340 L110,290 L120,250 Z" onclick="showStateInfo('punjab')"/>
+            
+            <!-- Uttarakhand -->
+            <path class="state-path uttarakhand" d="M260,200 L300,200 L310,250 L290,300 L260,320 L230,300 L230,250 Z" onclick="showStateInfo('uttarakhand')"/>
+            
+            <!-- Haryana -->
+            <path class="state-path haryana" d="M160,280 L220,270 L240,310 L250,360 L230,400 L180,410 L140,380 L150,330 Z" onclick="showStateInfo('haryana')"/>
+            
+            <!-- Delhi -->
+            <path class="state-path delhi" d="M200,320 L230,315 L235,345 L220,365 L195,360 Z" onclick="showStateInfo('delhi')"/>
+            
+            <!-- Rajasthan -->
+            <path class="state-path rajasthan" d="M80,280 L160,260 L200,300 L220,360 L230,430 L200,480 L140,500 L80,480 L50,420 L40,350 L50,300 Z" onclick="showStateInfo('rajasthan')"/>
+            
+            <!-- Uttar Pradesh -->
+            <path class="state-path uttar-pradesh" d="M260,310 L330,300 L380,340 L400,400 L390,470 L350,510 L290,520 L250,490 L240,420 L250,360 Z" onclick="showStateInfo('uttar-pradesh')"/>
+            
+            <!-- Madhya Pradesh -->
+            <path class="state-path madhya-pradesh" d="M230,440 L300,430 L350,470 L380,530 L370,590 L320,620 L260,600 L220,560 L210,500 Z" onclick="showStateInfo('madhya-pradesh')"/>
+            
+            <!-- Gujarat -->
+            <path class="state-path gujarat" d="M80,420 L160,400 L180,450 L170,520 L130,560 L80,550 L50,500 L40,450 Z" onclick="showStateInfo('gujarat')"/>
+            
+            <!-- Maharashtra -->
+            <path class="state-path maharashtra" d="M180,540 L260,520 L300,560 L320,620 L310,680 L270,720 L220,710 L180,670 L170,600 Z" onclick="showStateInfo('maharashtra')"/>
+            
+            <!-- Goa -->
+            <path class="state-path goa" d="M230,695 L250,690 L255,720 L240,735 L225,720 Z" onclick="showStateInfo('goa')"/>
+            
+            <!-- Karnataka -->
+            <path class="state-path karnataka" d="M180,670 L250,660 L280,700 L290,760 L270,810 L220,820 L170,790 L160,730 L170,680 Z" onclick="showStateInfo('karnataka')"/>
+            
+            <!-- Kerala -->
+            <path class="state-path kerala" d="M190,790 L220,780 L240,810 L230,850 L200,870 L180,850 L175,810 Z" onclick="showStateInfo('kerala')"/>
+            
+            <!-- Tamil Nadu -->
+            <path class="state-path tamil-nadu" d="M160,750 L210,740 L240,780 L250,840 L230,890 L190,900 L150,860 L140,800 Z" onclick="showStateInfo('tamil-nadu')"/>
+            
+            <!-- Telangana -->
+            <path class="state-path telangana" d="M290,600 L360,580 L390,620 L400,680 L380,720 L330,730 L290,700 L280,650 Z" onclick="showStateInfo('telangana')"/>
+            
+            <!-- Andhra Pradesh -->
+            <path class="state-path andhra-pradesh" d="M340,680 L400,660 L440,700 L450,760 L430,810 L380,820 L340,780 L330,730 Z" onclick="showStateInfo('andhra-pradesh')"/>
+            
+            <!-- Odisha -->
+            <path class="state-path odisha" d="M420,540 L480,520 L520,560 L530,620 L510,670 L460,680 L420,650 L410,590 Z" onclick="showStateInfo('odisha')"/>
+            
+            <!-- West Bengal -->
+            <path class="state-path west-bengal" d="M400,440 L470,430 L500,480 L490,540 L450,560 L400,540 L380,490 Z" onclick="showStateInfo('west-bengal')"/>
+            
+            <!-- Jharkhand -->
+            <path class="state-path jharkhand" d="M380,470 L440,460 L470,500 L460,550 L420,560 L380,540 L370,500 Z" onclick="showStateInfo('jharkhand')"/>
+            
+            <!-- Bihar -->
+            <path class="state-path bihar" d="M340,400 L400,390 L430,440 L420,490 L370,500 L320,480 L310,430 Z" onclick="showStateInfo('bihar')"/>
+            
+            <!-- Sikkim -->
+            <path class="state-path sikkim" d="M460,430 L490,425 L500,460 L480,485 L455,475 Z" onclick="showStateInfo('sikkim')"/>
+            
+            <!-- Assam -->
+            <path class="state-path assam" d="M520,380 L580,360 L620,400 L610,450 L570,470 L530,450 L520,410 Z" onclick="showStateInfo('assam')"/>
+            
+            <!-- Meghalaya -->
+            <path class="state-path meghalaya" d="M510,430 L545,420 L560,450 L545,480 L515,475 Z" onclick="showStateInfo('meghalaya')"/>
+            
+            <!-- Nagaland -->
+            <path class="state-path nagaland" d="M580,350 L630,340 L660,380 L650,430 L610,450 L580,420 L575,380 Z" onclick="showStateInfo('nagaland')"/>
+            
+            <!-- Manipur -->
+            <path class="state-path manipur" d="M610,420 L650,410 L680,450 L670,500 L630,520 L600,490 L605,450 Z" onclick="showStateInfo('manipur')"/>
+            
+            <!-- Mizoram -->
+            <path class="state-path mizoram" d="M570,500 L610,490 L630,530 L610,570 L570,580 L550,550 Z" onclick="showStateInfo('mizoram')"/>
+            
+            <!-- Tripura -->
+            <path class="state-path tripura" d="M610,530 L650,525 L665,560 L650,590 L615,585 L605,555 Z" onclick="showStateInfo('tripura')"/>
+            
+            <!-- Arunachal Pradesh -->
+            <path class="state-path arunachal-pradesh" d="M520,280 L600,260 L680,300 L700,360 L660,400 L580,410 L520,370 L510,320 Z" onclick="showStateInfo('arunachal-pradesh')"/>
+        </svg>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h3>🗺️ Regions</h3>
+            <div class="legend-item"><div class="legend-color" style="background: #8B4513;"></div> Northern</div>
+            <div class="legend-item"><div class="legend-color" style="background: #FF1493;"></div> Western</div>
+            <div class="legend-item"><div class="legend-color" style="background: #FF0000;"></div> Southern</div>
+            <div class="legend-item"><div class="legend-color" style="background: #9932CC;"></div> Eastern</div>
+            <div class="legend-item"><div class="legend-color" style="background: #00FF00;"></div> North-Eastern</div>
+            <div class="legend-item"><div class="legend-color" style="background: #9400D3;"></div> Central</div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-box">
+            <div class="number">28</div>
+            <div class="label">States</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">8</div>
+            <div class="label">Union Territories</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">36</div>
+            <div class="label">Total Regions</div>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" onclick="hideInfo()">×</button>
+        <h2 id="stateName">State Name</h2>
+        <p class="capital" id="stateCapital"><strong>Capital:</strong> -</p>
+        <p class="region" id="stateRegion"><strong>Region:</strong> -</p>
+        <p id="stateDesc">Description will appear here.</p>
+    </div>
+
+    <script>
+        const stateData = {
+            'jammu-kashmir': {
+                name: 'Jammu & Kashmir',
+                capital: 'Srinagar (Summer), Jammu (Winter)',
+                region: 'Northern',
+                desc: 'Famous for its stunning landscapes, shrines, and adventure sports. Home to Kashmir Valley and Vaishno Devi.'
+            },
+            'himachal-pradesh': {
+                name: 'Himachal Pradesh',
+                capital: 'Shimla',
+                region: 'Northern',
+                desc: 'Known as the "Land of Gods" with beautiful hill stations like Manali, Dharamshala, and Kinnaur.'
+            },
+            'punjab': {
+                name: 'Punjab',
+                capital: 'Chandigarh',
+                region: 'Northern',
+                desc: 'Known for its rich culture, agricultural production, and historical Gurdwaras like Golden Temple.'
+            },
+            'uttarakhand': {
+                name: 'Uttarakhand',
+                capital: 'Dehradun (Winter: Haldwani)',
+                region: 'Northern',
+                desc: 'Famous for Char Dham Yatra, hill stations, and spiritual significance with many temples.'
+            },
+            'haryana': {
+                name: 'Haryana',
+                capital: 'Chandigarh',
+                region: 'Northern',
+                desc: 'Known for its agricultural production, historical sites, and rapid industrial growth.'
+            },
+            'delhi': {
+                name: 'Delhi',
+                capital: 'New Delhi',
+                region: 'Northern',
+                desc: 'National Capital with rich historical monuments like Red Fort, India Gate, and diverse culture.'
+            },
+            'rajasthan': {
+                name: 'Rajasthan',
+                capital: 'Jaipur',
+                region: 'Western',
+                desc: 'Known for desert, royal palaces, forts like Amber Fort, Hawa Mahal, and vibrant culture.'
+            },
+            'uttar-pradesh': {
+                name: 'Uttar Pradesh',
+                capital: 'Lucknow',
+                region: 'Central',
+                desc: 'Most populous state, home to Taj Mahal, Varanasi (oldest city), and spiritual destinations.'
+            },
+            'madhya-pradesh': {
+                name: 'Madhya Pradesh',
+                capital: 'Bhopal',
+                region: 'Central',
+                desc: 'Known for wildlife sanctuaries, Buddhist temples, and Khajuraho Group of Monuments.'
+            },
+            'gujarat': {
+                name: 'Gujarat',
+                capital: 'Gandhi Nagar',
+                region: 'Western',
+                desc: 'Birthplace of Mahatma Gandhi, known for Statue of Unity, textile industry, and food.'
+            },
+            'maharashtra': {
+                name: 'Maharashtra',
+                capital: 'Mumbai',
+                region: 'Western',
+                desc: 'Financial hub of India, known for Bollywood, beaches, forts, and Ajanta-Ellora caves.'
+            },
+            'goa': {
+                name: 'Goa',
+                capital: 'Panaji',
+                region: 'Western',
+                desc: 'Famous for beautiful beaches, Portuguese churches, and vibrant nightlife.'
+            },
+            'karnataka': {
+                name: 'Karnataka',
+                capital: 'Bengaluru',
+                region: 'Southern',
+                desc: 'IT hub of India, known for historical monuments, wildlife, and Mysore Palace.'
+            },
+            'kerala': {
+                name: 'Kerala',
+                capital: 'Thiruvananthapuram',
+                region: 'Southern',
+                desc: 'Known as "Gods Own Country" for backwaters, Ayurveda, and lush green landscapes.'
+            },
+            'tamil-nadu': {
+                name: 'Tamil Nadu',
+                capital: 'Chennai',
+                region: 'Southern',
+                desc: 'Famous for temples, classical dance (Bharatanatyam), and rich Dravidian culture.'
+            },
+            'telangana': {
+                name: 'Telangana',
+                capital: 'Hyderabad',
+                region: 'Southern',
+                desc: 'Known for Charminar, IT hub, Nizam heritage, and biryani.'
+            },
+            'andhra-pradesh': {
+                name: 'Andhra Pradesh',
+                capital: 'Amaravati (proposed)',
+                region: 'Southern',
+                desc: 'Known for education, temples like Tirumala, and spicy cuisine.'
+            },
+            'odisha': {
+                name: 'Odisha',
+                capital: 'Bhubaneswar',
+                region: 'Eastern',
+                desc: 'Famous for Jagannath Temple, Konark Sun Temple, and beautiful beaches.'
+            },
+            'west-bengal': {
+                name: 'West Bengal',
+                capital: 'Kolkata',
+                region: 'Eastern',
+                desc: 'Known for culture, festivals, Darjeeling tea, Sundarbans, and educational institutions.'
+            },
+            'jharkhand': {
+                name: 'Jharkhand',
+                capital: 'Ranchi',
+                region: 'Eastern',
+                desc: 'Known for waterfalls, caves, tribal culture, and mineral resources.'
+            },
+            'bihar': {
+                name: 'Bihar',
+                capital: 'Patna',
+                region: 'Eastern',
+                desc: 'Ancient land of Buddhist pilgrimage sites, Nalanda University, and rich history.'
+            },
+            'sikkim': {
+                name: 'Sikkim',
+                capital: 'Gangtok',
+                region: 'North-Eastern',
+                desc: 'Known for monasteries, mountains, organic farming, and Kanchenjunga peaks.'
+            },
+            'assam': {
+                name: 'Assam',
+                capital: 'Dispur',
+                region: 'North-Eastern',
+                desc: 'Famous for tea gardens, one-horned rhino in Kaziranga, and Brahmaputra river.'
+            },
+            'meghalaya': {
+                name: 'Meghalaya',
+                capital: 'Shillong',
+                region: 'North-Eastern',
+                desc: 'Known for living root bridges, wettest place on Earth (Mawsynram), and caves.'
+            },
+            'nagaland': {
+                name: 'Nagaland',
+                capital: 'Kohima',
+                region: 'North-Eastern',
+                desc: 'Known for tribal culture, Hornbill Festival, and traditional Naga cuisine.'
+            },
+            'manipur': {
+                name: 'Manipur',
+                capital: 'Imphal',
+                region: 'North-Eastern',
+                desc: 'Known for classical dance (Ras Lila), Loktak Lake, and pristine landscapes.'
+            },
+            'mizoram': {
+                name: 'Mizoram',
+                capital: 'Aizawl',
+                region: 'North-Eastern',
+                desc: 'Known for rolling hills, rich biodiversity, and pleasant climate.'
+            },
+            'tripura': {
+                name: 'Tripura',
+                capital: 'Agartala',
+                region: 'North-Eastern',
+                desc: 'Known for temples, Tripura Sundari, and rich tribal heritage.'
+            },
+            'arunachal-pradesh': {
+                name: 'Arunachal Pradesh',
+                capital: 'Itanagar',
+                region: 'North-Eastern',
+                desc: 'Known as "Land of Rising Sun", monasteries, and adventure tourism.'
+            },
+            'ladakh': {
+                name: 'Ladakh',
+                capital: 'Leh',
+                region: 'Northern',
+                desc: 'Famous for mountains, Buddhist monasteries, Pangong Lake, and adventure sports.'
+            }
+        };
+
+        function showStateInfo(stateId) {
+            const data = stateData[stateId];
+            if (data) {
+                document.getElementById('stateName').textContent = data.name;
+                document.getElementById('stateCapital').innerHTML = '<strong>Capital:</strong> ' + data.capital;
+                document.getElementById('stateRegion').innerHTML = '<strong>Region:</strong> ' + data.region;
+                document.getElementById('stateDesc').textContent = data.desc;
+                document.getElementById('infoPanel').classList.add('show');
+            }
+        }
+
+        function hideInfo() {
+            document.getElementById('infoPanel').classList.remove('show');
+        }
+
+        // Close info panel when clicking outside
+        document.addEventListener('click', function(e) {
+            const infoPanel = document.getElementById('infoPanel');
+            if (!infoPanel.contains(e.target) && !e.target.classList.contains('state-path')) {
+                hideInfo();
+            }
+        });
+    </script>
+</body>
+</html>

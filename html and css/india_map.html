@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Map - All States</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .india-map {
+            position: relative;
+            width: 900px;
+            height: 800px;
+            background: linear-gradient(180deg, #1e3a5f 0%, #0d2137 100%);
+            border-radius: 20px;
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Water effect */
+        .india-map::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(100, 200, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(100, 200, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* State labels container */
+        .states-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* State buttons */
+        .state {
+            position: absolute;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .state:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.8);
+            z-index: 100;
+        }
+
+        /* Different colors for different states */
+        .state.jammu-kashmir { background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%); top: 5%; left: 15%; }
+        .state.himachal-pradesh { background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%); top: 15%; left: 25%; }
+        .state.punjab { background: linear-gradient(135deg, #228B22 0%, #32CD32 100%); top: 25%; left: 20%; }
+        .state.uttarakhand { background: linear-gradient(135deg, #9932CC 0%, #BA55D3 100%); top: 18%; left: 38%; }
+        .state.haryana { background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); top: 30%; left: 28%; }
+        .state.delhi { background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%); top: 32%; left: 35%; }
+        .state.rajasthan { background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%); top: 35%; left: 10%; }
+        .state.uttar-pradesh { background: linear-gradient(135deg, #FF4500 0%, #FF6347 100%); top: 30%; left: 45%; }
+        .state.madhya-pradesh { background: linear-gradient(135deg, #9400D3 0%, #BA55D3 100%); top: 48%; left: 35%; }
+        .state.gujarat { background: linear-gradient(135deg, #00CED1 0%, #20B2AA 100%); top: 50%; left: 8%; }
+        .state.maharashtra { background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%); top: 58%; left: 28%; }
+        .state.goa { background: linear-gradient(135deg, #00FF7F 0%, #3CB371 100%); top: 70%; left: 22%; }
+        .state.karnataka { background: linear-gradient(135deg, #FF0000 0%, #FF4500 100%); top: 68%; left: 25%; }
+        .state.kerala { background: linear-gradient(135deg, #006400 0%, #228B22 100%); top: 82%; left: 32%; }
+        .state.tamil-nadu { background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%); top: 80%; left: 22%; }
+        .state.telangana { background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%); top: 60%; left: 42%; }
+        .state.andhra-pradesh { background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%); top: 68%; left: 45%; }
+        .state.odisha { background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%); top: 55%; left: 55%; }
+        .state.west-bengal { background: linear-gradient(135deg, #9932CC 0%, #BA55D3 100%); top: 42%; left: 58%; }
+        .state.jharkhand { background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%); top: 45%; left: 52%; }
+        .state.bihar { background: linear-gradient(135deg, #FF6347 0%, #FF4500 100%); top: 38%; left: 55%; }
+        .state.sikkim { background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); top: 42%; left: 68%; }
+        .state.assam { background: linear-gradient(135deg, #00FF00 0%, #32CD32 100%); top: 38%; left: 72%; }
+        .state.meghalaya { background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%); top: 42%; left: 75%; }
+        .state.nagaland { background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%); top: 45%; left: 80%; }
+        .state.manipur { background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%); top: 48%; left: 78%; }
+        .state.mizoram { background: linear-gradient(135deg, #00CED1 0%, #20B2AA 100%); top: 52%; left: 76%; }
+        .state.tripura { background: linear-gradient(135deg, #9400D3 0%, #BA55D3 100%); top: 50%; left: 82%; }
+        .state.arunachal-pradesh { background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%); top: 28%; left: 78%; }
+
+        /* Union Territories */
+        .state.chandigarh { background: linear-gradient(135deg, #20B2AA 0%, #00CED1 100%); top: 28%; left: 32%; font-size: 9px; }
+        .state.puducherry { background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); top: 78%; left: 28%; font-size: 9px; }
+        .state.lakshadweep { background: linear-gradient(135deg, #00FF7F 0%, #3CB371 100%); top: 75%; left: 8%; font-size: 9px; }
+        .state.andaman-nicobar { background: linear-gradient(135deg, #228B22 0%, #32CD32 100%); top: 72%; left: 72%; font-size: 9px; }
+        .state.dadra-nagar-haveli { background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%); top: 52%; left: 18%; font-size: 9px; }
+        .state.daman-diu { background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%); top: 48%; left: 12%; font-size: 9px; }
+        .state.ladakh { background: linear-gradient(135deg, #696969 0%, #808080 100%); top: 8%; left: 35%; font-size: 9px; }
+
+        /* Legend */
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+        }
+
+        .legend h3 {
+            color: #FFD700;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 10px;
+            color: white;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+
+        /* India title */
+        .india-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            font-weight: bold;
+            color: rgba(255, 215, 0, 0.15);
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 20px;
+        }
+
+        /* Info panel */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            color: white;
+            min-width: 250px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .info-panel.show {
+            display: block;
+        }
+
+        .info-panel h2 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .info-panel p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FF4500;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 15px 25px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 30px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            color: white;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🇮🇳 India Map - All States & Union Territories 🇮🇳</h1>
+    
+    <div class="india-map">
+        <div class="india-title">India</div>
+        
+        <div class="states-container">
+            <!-- Northern States -->
+            <div class="state jammu-kashmir" onclick="showInfo('Jammu & Kashmir', 'Summer Capital: Srinagar, Winter Capital: Jammu. Known for its beautiful landscapes, shrines, and adventure sports.')">Jammu & Kashmir</div>
+<div class="state himachal-pradesh" onclick="showInfo('Himachal Pradesh', 'Capital: Shimla. Known as the Land of Gods with beautiful hill stations like Manali, Dharamshala.')">Himachal Pradesh</div>
+            <div class="state punjab" onclick="showInfo('Punjab', 'Capital: Chandigarh. Known for its rich culture, agriculture, and historical Gurdwaras.')">Punjab</div>
+            <div class="state uttarakhand" onclick="showInfo('Uttarakhand', 'Capital: Dehradun (Winter: Haldwani). Known for Char Dham Yatra and hill stations.')">Uttarakhand</div>
+            <div class="state haryana" onclick="showInfo('Haryana', 'Capital: Chandigarh. Known for its agricultural production and historical sites.')">Haryana</div>
+            <div class="state delhi" onclick="showInfo('Delhi', 'National Capital. A metro city with rich historical monuments and diverse culture.')">Delhi</div>
+            <div class="state rajasthan" onclick="showInfo('Rajasthan', 'Capital: Jaipur. Known for desert, royal palaces, forts and vibrant culture.')">Rajasthan</div>
+            
+            <!-- Central States -->
+            <div class="state uttar-pradesh" onclick="showInfo('Uttar Pradesh', 'Capital: Lucknow. Most populous state, home to Taj Mahal and Varanasi.')">Uttar Pradesh</div>
+            <div class="state madhya-pradesh" onclick="showInfo('Madhya Pradesh', 'Capital: Bhopal. Known for wildlife sanctuaries and Buddhist temples.')">Madhya Pradesh</div>
+            <div class="state chandigarh" onclick="showInfo('Chandigarh', 'Union Territory & Capital of Punjab & Haryana. Designed by Le Corbusier.')">Chandigarh</div>
+            
+            <!-- Western States -->
+            <div class="state gujarat" onclick="showInfo('Gujarat', 'Capital: Gandhi Nagar. Birthplace of Mahatma Gandhi, known for Statue of Unity.')">Gujarat</div>
+            <div class="state maharashtra" onclick="showInfo('Maharashtra', 'Capital: Mumbai. Financial hub, known for Bollywood, beaches and forts.')">Maharashtra</div>
+            <div class="state goa" onclick="showInfo('Goa', 'Capital: Panaji. Known for beautiful beaches, churches and vibrant nightlife.')">Goa</div>
+            <div class="state dadra-nagar-haveli" onclick="showInfo('Dadra & Nagar Haveli', 'Union Territory. Known for its rich tribal culture and natural beauty.')">Dadra & Nagar Haveli</div>
+            <div class="state daman-diu" onclick="showInfo('Daman & Diu', 'Union Territory. Known for beautiful beaches and Portuguese heritage.')">Daman & Diu</div>
+            
+            <!-- Southern States -->
+            <div class="state karnataka" onclick="showInfo('Karnataka', 'Capital: Bengaluru. Known for IT hub, historical monuments and wildlife.')">Karnataka</div>
+<div class="state kerala" onclick="showInfo('Kerala', 'Capital: Thiruvananthapuram. Known as Gods Own Country for backwaters and Ayurveda.')">Kerala</div>
+            <div class="state tamil-nadu" onclick="showInfo('Tamil Nadu', 'Capital: Chennai. Known for temples, classical dance (Bharatanatyam) and rich culture.')">Tamil Nadu</div>
+            <div class="state telangana" onclick="showInfo('Telangana', 'Capital: Hyderabad. Known for Charminar, IT hub and Nizam heritage.')">Telangana</div>
+            <div class="state andhra-pradesh" onclick="showInfo('Andhra Pradesh', 'Capital: Amaravati (proposed). Known for education, temples and spicy cuisine.')">Andhra Pradesh</div>
+            <div class="state puducherry" onclick="showInfo('Puducherry', 'Union Territory. Known for French colonial architecture and beaches.')">Puducherry</div>
+            <div class="state lakshadweep" onclick="showInfo('Lakshadweep', 'Union Territory. Known for coral reefs, lagoons and beautiful islands.')">Lakshadweep</div>
+            <div class="state andaman-nicobar" onclick="showInfo('Andaman & Nicobar', 'Union Territory. Known for Cellular Jail, beaches and diving.')">Andaman & Nicobar</div>
+            
+            <!-- Eastern States -->
+            <div class="state odisha" onclick="showInfo('Odisha', 'Capital: Bhubaneswar. Known for Jagannath Temple, Konark Sun Temple.')">Odisha</div>
+            <div class="state west-bengal" onclick="showInfo('West Bengal', 'Capital: Kolkata. Known for culture, festivals, Darjeeling tea and Sundarbans.')">West Bengal</div>
+            <div class="state jharkhand" onclick="showInfo('Jharkhand', 'Capital: Ranchi. Known for waterfalls, caves and tribal culture.')">Jharkhand</div>
+            <div class="state bihar" onclick="showInfo('Bihar', 'Capital: Patna. Ancient land of Buddhist pilgrimage sites and Nalanda University.')">Bihar</div>
+            
+            <!-- North-Eastern States -->
+            <div class="state sikkim" onclick="showInfo('Sikkim', 'Capital: Gangtok. Known for monasteries, mountains and organic farming.')">Sikkim</div>
+            <div class="state assam" onclick="showInfo('Assam', 'Capital: Dispur. Known for tea gardens, one-horned rhino and Kaziranga.')">Assam</div>
+            <div class="state meghalaya" onclick="showInfo('Meghalaya', 'Capital: Shillong. Known for living root bridges and wettest place on Earth.')">Meghalaya</div>
+            <div class="state nagaland" onclick="showInfo('Nagaland', 'Capital: Kohima. Known for tribal culture and Hornbill Festival.')">Nagaland</div>
+            <div class="state manipur" onclick="showInfo('Manipur', 'Capital: Imphal. Known for classical dance (Ras Lila) and pristine lakes.')">Manipur</div>
+            <div class="state mizoram" onclick="showInfo('Mizoram', 'Capital: Aizawl. Known for rolling hills and rich biodiversity.')">Mizoram</div>
+            <div class="state tripura" onclick="showInfo('Tripura', 'Capital: Agartala. Known for temples and Tripura Sundari.')">Tripura</div>
+<div class="state arunachal-pradesh" onclick="showInfo('Arunachal Pradesh', 'Capital: Itanagar. Known for monasteries, mountains and Land of Rising Sun.')">Arunachal Pradesh</div>
+            
+            <!-- Ladakh -->
+            <div class="state ladakh" onclick="showInfo('Ladakh', 'Union Territory. Known for mountains, Buddhist monasteries and adventure sports.')">Ladakh</div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h3>🗺️ Regions</h3>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #FF6B35, #F7931E);"></div> Northern</div>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #FF1493, #FF69B4);"></div> Western</div>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #FF0000, #FF4500);"></div> Southern</div>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #9932CC, #BA55D3);"></div> Eastern</div>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #00FF00, #32CD32);"></div> North-Eastern</div>
+            <div class="legend-item"><div class="legend-color" style="background: linear-gradient(135deg, #9400D3, #BA55D3);"></div> Central</div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-box">
+            <div class="number">28</div>
+            <div class="label">States</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">8</div>
+            <div class="label">Union Territories</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">36</div>
+            <div class="label">Total Regions</div>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" onclick="hideInfo()">×</button>
+        <h2 id="stateName">State Name</h2>
+        <p id="stateInfo">State information will appear here.</p>
+    </div>
+
+    <script>
+        function showInfo(name, info) {
+            document.getElementById('stateName').textContent = name;
+            document.getElementById('stateInfo').textContent = info;
+            document.getElementById('infoPanel').classList.add('show');
+        }
+
+        function hideInfo() {
+            document.getElementById('infoPanel').classList.remove('show');
+        }
+
+        // Close info panel when clicking outside
+        document.addEventListener('click', function(e) {
+            const infoPanel = document.getElementById('infoPanel');
+            const stateButtons = document.querySelectorAll('.state');
+            
+            let clickedOnState = false;
+            stateButtons.forEach(state => {
+                if (state.contains(e.target)) {
+                    clickedOnState = true;
+                }
+            });
+            
+            if (!infoPanel.contains(e.target) && !clickedOnState) {
+                hideInfo();
+            }
+        });
+    </script>
+</body>
+</html>

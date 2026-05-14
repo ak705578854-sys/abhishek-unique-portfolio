@@ -1,0 +1,18 @@
+#include<stdio.h>
+#include<conio.h>
+void main()
+{
+    char name [10];
+    int rollno,m1,m2,total;
+    printf("\n enter your name ");
+    scanf("%s",name);
+    printf("\n enter marks of two subject");
+    scanf("%d%d",&m1,&m2);
+    printf("\nenter the rollno");
+    scanf("%d",&rollno);
+    total=m1+m2;
+    printf("\n total marks=%d",total);
+    getch();
+
+}
+

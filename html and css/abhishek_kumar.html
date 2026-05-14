@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Kumar - Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 20px;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: profileGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes profileGlow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 165, 0, 0.4);
+            }
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .title {
+            font-size: 24px;
+            color: #87CEEB;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* About Section */
+        .section {
+            padding: 80px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .skill-box h3 {
+            color: #FFD700;
+            font-size: 18px;
+        }
+
+        /* Education Section */
+        .education-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #FFD700;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .education-item h3 {
+            color: #FFD700;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .education-item .year {
+            color: #87CEEB;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .education-item p {
+            color: #ddd;
+            font-size: 16px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        .contact-item .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        footer .heart {
+            color: #FFD700;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+        }
+
+        /* Notes Section */
+        .notes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .notes-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .notes-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .notes-category h3 {
+            color: #FFD700;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .note-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .note-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .note-item code {
+            background: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AK</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="profile-image">👨‍💻</div>
+            <h1>Abhishek Kumar</h1>
+            <p class="title">Web Developer & Designer</p>
+            <p class="tagline">Creating beautiful digital experiences with passion and creativity</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="Instagram">📷</a>
+                <a href="#" class="social-link" title="LinkedIn">💼</a>
+                <a href="#" class="social-link" title="GitHub">🐙</a>
+                <a href="#" class="social-link" title="Twitter">🐦</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>
+                Hello! I'm <strong>Abhishek Kumar</strong>, a passionate web developer and designer with a keen eye for creating beautiful, functional, and user-friendly websites.
+            </p>
+            <p>
+                I specialize in building modern web applications using the latest technologies. With a strong foundation in HTML, CSS, JavaScript, and various frameworks, I strive to create seamless digital experiences that leave a lasting impression.
+            </p>
+            <p>
+                When I'm not coding, you can find me exploring new technologies, reading tech blogs, or working on personal projects. I believe in continuous learning and staying updated with the latest industry trends.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <h3>HTML5</h3>
+            </div>
+            <div class="skill-box">
+                <h3>CSS3</h3>
+            </div>
+            <div class="skill-box">
+                <h3>JavaScript</h3>
+            </div>
+            <div class="skill-box">
+                <h3>React</h3>
+            </div>
+            <div class="skill-box">
+                <h3>Node.js</h3>
+            </div>
+            <div class="skill-box">
+                <h3>Python</h3>
+            </div>
+            <div class="skill-box">
+                <h3>C/C++</h3>
+            </div>
+            <div class="skill-box">
+                <h3>SQL</h3>
+            </div>
+            <div class="skill-box">
+                <h3>Git</h3>
+            </div>
+            <div class="skill-box">
+                <h3>UI/UX Design</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-container">
+            <div class="education-item">
+                <h3>Bachelor of Technology (B.Tech)</h3>
+                <p class="year">2022 - 2026</p>
+                <p>Computer Science & Engineering</p>
+            </div>
+            <div class="education-item">
+                <h3>Intermediate Education</h3>
+                <p class="year">2020 - 2022</p>
+                <p>Science Stream (PCM)</p>
+            </div>
+            <div class="education-item">
+                <h3>High School</h3>
+                <p class="year">2020</p>
+                <p>Secondary School Education</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon">📧</div>
+                    <span>abhishek.kumar@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📱</div>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <span>India</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Notes Section -->
+    <section class="section" id="notes">
+        <h2 class="section-title">📝 Quick Notes</h2>
+        
+        <div class="notes-container">
+            <!-- C Language Notes -->
+            <div class="notes-category">
+                <h3>C Language</h3>
+                <div class="note-item"><code>printf("Hello");</code> - Print output</div>
+                <div class="note-item"><code>scanf("%d", &var);</code> - Read input</div>
+                <div class="note-item"><code>int main(){}</code> - Main function</div>
+                <div class="note-item"><code>#include <stdio.h></code> - Header file</div>
+                <div class="note-item"><code>for(int i=0; i<n; i++)</code> - For loop</div>
+                <div class="note-item"><code>if(condition){}</code> - If statement</div>
+                <div class="note-item"><code>switch(var){case 1: break;}</code> - Switch</div>
+                <div class="note-item"><code>while(condition){}</code> - While loop</div>
+                <div class="note-item"><code>int arr[10];</code> - Array</div>
+                <div class="note-item"><code>printf("%d", *ptr);</code> - Pointer</div>
+            </div>
+
+            <!-- C++ Notes -->
+            <div class="notes-category">
+                <h3>C++</h3>
+                <div class="note-item"><code>cout << "Hello";</code> - Print</div>
+                <div class="note-item"><code>cin >> var;</code> - Input</div>
+                <div class="note-item"><code>#include <iostream></code> - IO header</div>
+                <div class="note-item"><code>using namespace std;</code> - Namespace</div>
+                <div class="note-item"><code>class Name{};</code> - Class</div>
+                <div class="note-item"><code>public: / private:</code> - Access specifiers</div>
+                <div class="note-item"><code>constructor(){}</code> - Constructor</div>
+                <div class="note-item"><code>~ClassName(){}</code> - Destructor</div>
+                <div class="note-item"><code>template<class T></code> - Template</div>
+                <div class="note-item"><code>vector<int> v;</code> - STL Vector</div>
+            </div>
+
+            <!-- Python Notes -->
+            <div class="notes-category">
+                <h3>Python</h3>
+                <div class="note-item"><code>print("Hello")</code> - Print</div>
+                <div class="note-item"><code>input()</code> - Input</div>
+                <div class="note-item"><code>for i in range(n):</code> - For loop</div>
+                <div class="note-item"><code>if condition:</code> - If statement</div>
+                <div class="note-item"><code>def func():</code> - Function</div>
+                <div class="note-item"><code>class Name:</code> - Class</div>
+                <div class="note-item"><code>import module</code> - Import</div>
+                <div class="note-item"><code>list.append()</code> - Add to list</div>
+                <div class="note-item"><code>dict[key]</code> - Dictionary</div>
+                <div class="note-item"><code>lambda x: x*2</code> - Lambda</div>
+            </div>
+
+            <!-- JavaScript Notes -->
+            <div class="notes-category">
+                <h3>JavaScript</h3>
+                <div class="note-item"><code>console.log()</code> - Print</div>
+                <div class="note-item"><code>document.getElementById()</code> - Select</div>
+                <div class="note-item"><code>function name(){}</code> - Function</div>
+                <div class="note-item"><code>const/let/var</code> - Variables</div>
+                <div class="note-item"><code>=> {}</code> - Arrow function</div>
+                <div class="note-item"><code>async/await</code> - Async</div>
+                <div class="note-item"><code>promise.then()</code> - Promise</div>
+                <div class="note-item"><code>addEventListener()</code> - Event</div>
+                <div class="note-item"><code>fetch(url)</code> - API call</div>
+                <div class="note-item"><code>map/filter/reduce</code> - Array methods</div>
+            </div>
+
+            <!-- HTML Notes -->
+            <div class="notes-category">
+                <h3>HTML</h3>
+                <div class="note-item"><code><html></html></code> - HTML doc</div>
+                <div class="note-item"><code><head></head></code> - Head</div>
+                <div class="note-item"><code><body></body></code> - Body</div>
+                <div class="note-item"><code><div></div></code> - Division</div>
+                <div class="note-item"><code><p></p></code> - Paragraph</div>
+                <div class="note-item"><code><h1> to <h6></code> - Headings</div>
+                <div class="note-item"><code><a href=""></code> - Link</div>
+                <div class="note-item"><code><img src=""></code> - Image</div>
+                <div class="note-item"><code><ul><li></code> - List</div>
+                <div class="note-item"><code><table></code> - Table</div>
+            </div>
+
+            <!-- CSS Notes -->
+            <div class="notes-category">
+                <h3>CSS</h3>
+                <div class="note-item"><code>color: red;</code> - Text color</div>
+                <div class="note-item"><code>background-color:</code> - Background</div>
+                <div class="note-item"><code>margin/padding:</code> - Spacing</div>
+                <div class="note-item"><code>display: flex;</code> - Flexbox</div>
+                <div class="note-item"><code>display: grid;</code> - CSS Grid</div>
+                <div class="note-item"><code>position: absolute;</code> - Position</div>
+                <div class="note-item"><code>border-radius:</code> - Rounded</div>
+                <div class="note-item"><code>box-shadow:</code> - Shadow</div>
+                <div class="note-item"><code>transition:</code> - Animation</div>
+                <div class="note-item"><code>@media query</code> - Responsive</div>
+            </div>
+
+            <!-- SQL Notes -->
+            <div class="notes-category">
+                <h3>SQL</h3>
+                <div class="note-item"><code>SELECT * FROM table</code> - Select all</div>
+                <div class="note-item"><code>WHERE condition</code> - Filter</div>
+                <div class="note-item"><code>INSERT INTO table</code> - Insert</div>
+                <div class="note-item"><code>UPDATE table SET</code> - Update</div>
+                <div class="note-item"><code>DELETE FROM</code> - Delete</div>
+                <div class="note-item"><code>CREATE TABLE</code> - Create table</div>
+                <div class="note-item"><code>ORDER BY col</code> - Sort</div>
+                <div class="note-item"><code>GROUP BY col</code> - Group</div>
+                <div class="note-item"><code>JOIN tables</code> - Join</div>
+                <div class="note-item"><code>COUNT/SUM/AVG</code> - Aggregates</div>
+            </div>
+
+            <!-- DSA Notes -->
+            <div class="notes-category">
+                <h3>DSA</h3>
+                <div class="note-item"><code>Array[]</code> - Linear structure</div>
+                <div class="note-item"><code>Linked List</code> - Node-based</div>
+                <div class="note-item"><code>Stack (LIFO)</code> - Last In First Out</div>
+                <div class="note-item"><code>Queue (FIFO)</code> - First In First Out</div>
+                <div class="note-item"><code>Trees</code> - Hierarchical</div>
+                <div class="note-item"><code>Graphs</code> - Nodes & edges</div>
+                <div class="note-item"><code>Binary Search</code> - O(log n)</div>
+                <div class="note-item"><code>Sorting</code> - O(n log n)</div>
+                <div class="note-item"><code>Recursion</code> - Self-call</div>
+                <div class="note-item"><code>Big O</code> - Complexity</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with <span class="heart">❤️</span> by Abhishek Kumar</p>
+        <p>&copy; 2024 All Rights Reserved</p>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" onclick="scrollToTop()">⬆️</div>
+
+    <script>
+        // Scroll to top functionality
+        const scrollTopBtn = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!   DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jai Shree Ram - Lord Rama CSS Art</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating golden particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 215, 0, 0.7);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Title */
+        .title {
+            margin-bottom: 30px;
+            font-size: 48px;
+            color: #FFD700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            letter-spacing: 3px;
+            animation: titleGlow 2s ease-in-out infinite;
+            font-weight: bold;
+        }
+
+        .title-hindi {
+            font-size: 36px;
+            margin-top: 10px;
+            color: #FF6B35;
+            text-shadow: 0 0 25px rgba(255, 107, 53, 0.8);
+            animation: titleGlow 2s ease-in-out infinite reverse;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(255, 215, 0, 1), 0 0 80px rgba(255, 165, 0, 0.5);
+            }
+        }
+
+        /* Ram Figure Base - Lotus throne */
+        .lotus-base {
+            width: 300px;
+            height: 50px;
+            background: radial-gradient(ellipse at center, #D2691E 0%, #8B4513 70%, #654321 100%);
+            border-radius: 50%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .lotus-petals {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 70px;
+            background: conic-gradient(from 0deg, #FFB6C1, #FF69B4, #FF1493, #FFB6C1, #FFFFFF);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: petalSway 4s ease-in-out infinite;
+        }
+
+        @keyframes petalSway {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            50% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        /* Ram Body - Main torso */
+        .ram-body {
+            width: 140px;
+            height: 220px;
+            background: linear-gradient(145deg, #4169E1 0%, #1E90FF 50%, #0000CD 100%);
+            border-radius: 70px 70px 40px 40px;
+            margin: -120px auto 0;
+            position: relative;
+            box-shadow: 
+                0 0 50px rgba(65, 105, 225, 0.6),
+                inset 0 10px 20px rgba(255, 255, 255, 0.2);
+            z-index: 20;
+        }
+
+        /* Ram face */
+        .ram-face {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 60px;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 70%, #FF8C00 100%);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow: inset 0 5px 15px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Eyes */
+        .eye {
+            position: absolute;
+            top: 15px;
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+            box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .eye.left { left: 15px; }
+        .eye.right { right: 15px; }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Tilak */
+        .tilak {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 15px;
+            background: #FF0000;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #FF4500;
+            animation: tilakGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes tilakGlow {
+            0%, 100% { box-shadow: 0 0 10px #FF4500; }
+            50% { box-shadow: 0 0 25px #FF0000, 0 0 35px #FF4500; }
+        }
+
+        /* Crown */
+        .crown {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 35px;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            z-index: 30;
+        }
+
+        .crown::before, .crown::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            width: 15px;
+            height: 15px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        .crown::before { left: 5px; }
+        .crown::after { right: 5px; }
+
+        /* Arms with Dhanush (bow) */
+        .arm {
+            position: absolute;
+            width: 25px;
+            height: 100px;
+            background: linear-gradient(180deg, #1E90FF 0%, #4169E1 100%);
+            top: 50px;
+            border-radius: 20px;
+            transform-origin: top center;
+        }
+
+        .arm.left {
+            left: -30px;
+            transform: rotate(-20deg);
+        }
+
+        .arm.right {
+            right: -30px;
+            transform: rotate(20deg);
+        }
+
+        /* Bow */
+        .bow {
+            position: absolute;
+            top: 60px;
+            right: -80px;
+            width: 180px;
+            height: 35px;
+            border: 8px solid linear-gradient(180deg, #DAA520 0%, #B8860B 100%);
+            border-radius: 50%;
+            transform: rotate(25deg);
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.5);
+        }
+
+        .bow-string {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 2px;
+            height: 140px;
+            background: #8B4513;
+            transform: rotate(25deg);
+        }
+
+        .arrow {
+            position: absolute;
+            top: 75px;
+            right: -40px;
+            width: 20px;
+            height: 140px;
+            background: linear-gradient(180deg, #F4A460 0%, #D2691E 100%);
+            transform: rotate(25deg);
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 0 10px rgba(244, 164, 96, 0.6);
+        }
+
+        .arrow-head {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 18px solid #FF4500;
+        }
+
+        /* Dhoti */
+        .dhoti {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(180deg, #F5DEB3 0%, #DEB887 50%, #CD853F 100%);
+            border-radius: 0 0 100px 100px;
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .dhoti-fold {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 40px;
+            background: #D2B48C;
+            border-radius: 40px;
+            transform: rotate(10deg);
+        }
+
+        /* Legs */
+        .leg {
+            position: absolute;
+            bottom: -120px;
+            width: 35px;
+            height: 80px;
+            background: linear-gradient(180deg, #1E90FF 0%, #4169E1 100%);
+            border-radius: 20px 20px 40px 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .leg.left { left: 60px; }
+        .leg.right { right: 60px; }
+
+        /* Divine aura glow */
+        .aura {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 350px;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.2) 0%, rgba(255, 107, 53, 0.1) 50%, transparent 80%);
+            border-radius: 50%;
+            animation: auraPulse 4s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { 
+                transform: translateX(-50%) scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: translateX(-50%) scale(1.15);
+                opacity: 0.9;
+            }
+        }
+
+        /* Decorative diyas (lamps) */
+        .diya {
+            position: absolute;
+            width: 35px;
+            height: 25px;
+            bottom: 80px;
+        }
+
+        .diya.left { left: -100px; }
+        .diya.right { right: -100px; }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(180deg, #FFD700 0%, #FF4500 50%, #FF8C00 100%);
+            border-radius: 50% 20% 50% 30%;
+            animation: flameFlicker 0.8s ease-in-out infinite alternate;
+            box-shadow: 0 0 30px #FFD700;
+        }
+
+        @keyframes flameFlicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1deg); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(1deg); opacity: 1; }
+        }
+
+        .diya-base {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 10px;
+            background: radial-gradient(ellipse, #8B4513 0%, #654321 100%);
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title { font-size: 32px; }
+            .title-hindi { font-size: 24px; }
+            .ram-body { width: 110px; height: 180px; }
+            .container { scale: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Title -->
+        <div class="title">Jai Shree Ram</div>
+        <div class="title-hindi">जय श्री राम</div>
+
+        <!-- Diyas -->
+        <div class="diya left">
+            <div class="flame"></div>
+            <div class="diya-base"></div>
+        </div>
+        <div class="diya right">
+            <div class="flame"></div>
+            <div class="diya-base"></div>
+        </div>
+
+        <!-- Aura -->
+        <div class="aura"></div>
+
+        <!-- Ram Figure -->
+        <div class="ram-body">
+            <div class="crown"></div>
+            <div class="ram-face">
+                <div class="tilak"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+            </div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="bow">
+                <div class="bow-string"></div>
+            </div>
+            <div class="arrow">
+                <div class="arrow-head"></div>
+            </div>
+        </div>
+
+        <!-- Dhoti and legs -->
+        <div class="dhoti">
+            <div class="dhoti-fold"></div>
+        </div>
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+
+        <!-- Lotus base -->
+        <div class="lotus-petals"></div>
+        <div class="lotus-base"></div>
+    </div>
+
+    <script>
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

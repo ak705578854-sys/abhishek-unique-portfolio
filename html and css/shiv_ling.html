@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Ling - Sacred Symbol of Lord Shiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Main platform/base */
+        .base {
+            width: 280px;
+            height: 60px;
+            background: linear-gradient(180deg, #8B7355 0%, #6B5344 50%, #4A3728 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 -5px 15px rgba(0, 0, 0, 0.3),
+                inset 0 5px 15px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .base::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            right: 10px;
+            height: 20px;
+            background: linear-gradient(180deg, #A08060 0%, #8B7355 100%);
+            border-radius: 50%;
+        }
+
+        /* Second tier */
+        .base-tier {
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(180deg, #9A8467 0%, #7D6B54 100%);
+            border-radius: 50%;
+            margin-top: -20px;
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.4),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Water/Abhishekam area */
+        .water-pool {
+            width: 180px;
+            height: 25px;
+            background: linear-gradient(180deg, 
+                rgba(100, 200, 255, 0.8) 0%, 
+                rgba(50, 150, 220, 0.9) 50%,
+                rgba(30, 100, 180, 1) 100%);
+            border-radius: 50%;
+            margin-top: -15px;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(100, 200, 255, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: waterGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes waterGlow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(100, 200, 255, 0.5),
+                            inset 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(100, 200, 255, 0.8),
+                            inset 0 0 30px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* Main Shiv Ling */
+        .lingam {
+            width: 100px;
+            height: 200px;
+            background: linear-gradient(90deg,
+            background-color rgb(13, 14, 13)
+        #161613 0%,
+                #1a1919 20%,
+                #1b1a18 50%,
+                #1a1a19 80%,
+                #0e0e0c 100%);
+            border-radius: 50px 50px 40px 40px;
+            margin-top: -10px;
+            position: relative;
+            box-shadow: 
+                0 0 40px rgba(255, 250, 240, 0.3),
+                inset 0 0 30px rgba(139, 119, 101, 0.2);
+        }
+
+        /* Lingam vertical lines (sacred marks) */
+        .lingam::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 160px;
+            background: repeating-linear-gradient(
+                180deg,
+                transparent,
+                transparent 15px,
+                rgba(139, 119, 101, 0.3) 15px,
+                rgba(139, 119, 101, 0.3) 17px
+            );
+            border-radius: 40px;
+        }
+
+        /* Top crown of Lingam */
+        .lingam-crown {
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(180deg, #eacd2c 0%, #FFA500 100%);
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Mukh (face) area - third eye */
+        .mukh {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 25px;
+        }
+
+        .eye {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            top: 5px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .eye.left {
+            left: 0;
+        }
+
+        .eye.right {
+            right: 0;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+        }
+
+        .third-eye {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #8B0000;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FF0000;
+            animation: thirdEyeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes thirdEyeGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px #FF0000;
+            }
+            50% {
+                box-shadow: 0 0 20px #FF0000, 0 0 30px #FF4500;
+            }
+        }
+
+        .nose {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 12px;
+            background: #1a1a1a;
+            border-radius: 0 0 3px 3px;
+        }
+
+        /* Snake coiled around */
+        .snake {
+            position: absolute;
+            width: 130px;
+            height: 30px;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .snake-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #2E8B57 0%, #228B22 50%, #006400 100%);
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 5px 10px rgba(255, 255, 255, 0.2),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .snake-head {
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(180deg, #d3d6d4 0%, #f0f5f2 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(60, 179, 113, 0.5);
+        }
+
+        .snake-head::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            box-shadow: 0 0 5px #FFD700;
+        }
+
+        /* Glowing effect around lingam */
+        .glow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 280px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 215, 0, 0.15) 0%, 
+                transparent 70%);
+            pointer-events: none;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        /* Om Symbol */
+        .om-symbol {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: omGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes omGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 165, 0, 0.5);
+            }
+        }
+
+        /* Title */
+        .title {
+            margin-top: 50px;
+            color: #FFD700;
+            font-size: 28px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            letter-spacing: 5px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 50px rgba(255, 165, 0, 0.4);
+            }
+        }
+
+        /* Decorative lamps */
+        .lamp {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            bottom: 50px;
+        }
+
+        .lamp.left {
+            left: -80px;
+        }
+
+        .lamp.right {
+            right: -80px;
+        }
+
+        .lamp-flame {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(180deg, #FF4500 0%, #FFD700 50%, #FFFACD 100%);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+            box-shadow: 0 0 30px #FFD700, 0 0 60px #FF4500;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scale(1) rotate(-2deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.1) rotate(2deg);
+                opacity: 1;
+            }
+        }
+
+        .lamp-holder {
+            width: 30px;
+            height: 15px;
+            background: linear-gradient(180deg, #CD853F 0%, #8B4513 100%);
+            border-radius: 0 0 10px 10px;
+            margin-top: -5px;
+        }
+
+        /* Flowers decoration */
+        .flowers {
+            position: absolute;
+            top: 50px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .flower {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #FF69B4 0%, #FF1493 100%);
+            border-radius: 50%;
+            animation: flowerSway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(2) {
+            animation-delay: 0.5s;
+            background: radial-gradient(circle, #FFFFFF 0%, #FFB6C1 100%);
+        }
+
+        .flower:nth-child(3) {
+            animation-delay: 1s;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+        }
+
+        @keyframes flowerSway {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <div class="container">
+        <!-- Om Symbol -->
+        <div class="om-symbol">🕉️</div>
+        
+        <!-- Title -->
+        <div class="title">ॐ नमः शिवाय ॐ</div>
+
+        <!-- Decorative lamps -->
+        <div class="lamp left">
+            <div class="lamp-flame"></div>
+            <div class="lamp-holder"></div>
+        </div>
+        <div class="lamp right">
+            <div class="lamp-flame"></div>
+            <div class="lamp-holder"></div>
+        </div>
+
+        <!-- Main Shiv Ling Structure -->
+        <div class="glow"></div>
+        
+        <div class="lingam">
+            <div class="lingam-crown"></div>
+            <div class="mukh">
+                <div class="third-eye"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+            </div>
+            <div class="snake">
+                <div class="snake-body"></div>
+                <div class="snake-head"></div>
+            </div>
+        </div>
+        
+        <div class="water-pool"></div>
+        <div class="base-tier"></div>
+        <div class="base"></div>
+    </div>
+</body>
+</html>

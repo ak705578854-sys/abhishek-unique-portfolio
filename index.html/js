@@ -1,0 +1,94 @@
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const box = 20;
+let snake, food, direction, score, gameLoop;
+
+function initGame() {
+  snake = [{ x: 160, y: 200 }];
+  food = generateFood();
+  direction = "RIGHT";
+  score = 0;
+  updateScore();
+  clearInterval(gameLoop);
+}
+
+function drawSnake() {
+  ctx.fillStyle = "#4caf50";
+  snake.forEach(segment => {
+    ctx.fillRect(segment.x, segment.y, box, box);
+    ctx.strokeStyle = "#2e7d32";
+    ctx.strokeRect(segment.x, segment.y, box, box);
+  });
+}
+
+function drawFood() {
+  ctx.fillStyle = "#f44336";
+  ctx.fillRect(food.x, food.y, box, box);
+}
+
+function moveSnake() {
+  const head = { ...snake[0] };
+
+  switch (direction) {
+    case "LEFT": head.x -= box; break;
+    case "UP": head.y -= box; break;
+    case "RIGHT": head.x += box; break;
+    case "DOWN": head.y += box; break;
+  }
+
+  // Check collision
+  if (
+    head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height ||
+    snake.some(segment => segment.x === head.x && segment.y === head.y)
+  ) {
+    alert("Game Over! Your Score: " + score);
+    initGame();
+    return;
+  }
+
+  snake.unshift(head);
+
+  if (head.x === food.x && head.y === food.y) {
+    score++;
+    updateScore();
+    food = generateFood();
+  } else {
+    snake.pop();
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawSnake();
+  drawFood();
+  moveSnake();
+}
+
+function generateFood() {
+  let x = Math.floor(Math.random() * (canvas.width / box)) * box;
+  let y = Math.floor(Math.random() * (canvas.height / box)) * box;
+  return { x, y };
+}
+
+function updateScore() {
+  document.getElementById("score").textContent = "Score: " + score;
+}
+
+document.addEventListener("keydown", e => {
+  const key = e.key;
+  if (key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+  if (key === "ArrowUp" && direction !== "DOWN") direction = "UP";
+  if (key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+  if (key === "ArrowDown" && direction !== "UP") direction = "DOWN";
+});
+
+document.getElementById("startBtn").onclick = () => {
+  clearInterval(gameLoop);
+  gameLoop = setInterval(draw, 100);
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  initGame();
+};
+
+initGame();
